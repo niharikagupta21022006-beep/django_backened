@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-<html>
+{% extends 'base.html' %}
 
-<head>
-    <title>Student Details</title>
-</head>
+{% block content %}
 
+<h1>Student Details</h1>
 
-<body>
-    Student Details
-</body>
+<p>Name: {{ student.name }}</p>
+<p>Roll Number: {{ student.roll_number }}</p>
+<p>Branch: {{ student.branch }}</p>
 
-</html>
+{% endblock %}

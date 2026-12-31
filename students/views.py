@@ -7,10 +7,7 @@ def home(request):
 
 def student_detail(request,student_id):
     student = get_object_or_404(Student,id = student_id)
-    return HttpResponse(
-    f"Name: {student.name}, "
-    f"Roll Number: {student.roll_number}, "
-    f"Branch: {student.branch}"
-)
+    return render(request, 'students/student_detail.html', {'student': student})
+
 
 # Create your views here.
