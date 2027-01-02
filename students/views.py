@@ -1,6 +1,7 @@
 from django.shortcuts import render,get_object_or_404,redirect
 from django.http import  HttpResponse
 from students.models import Student
+from .forms import StudentForm
 
 
 def home(request):
@@ -13,18 +14,23 @@ def student_detail(request,student_id):
 def add_student(request):
 
     if request.method == "POST":
-        name = request.POST.get('name')
-        roll_number = request.POST.get('roll_number')
-        branch = request.POST.get('branch')
+        form = StudentForm(request.POST)
 
-        student = Student.objects.create(
+        if form.is_valid():
+            name = form.cleaned_data['name']
+            roll_number = form.cleaned_data['roll_number']
+            branch = form.cleaned_data['branch']
+
+            student = Student.objects.create(
             name = name,
             roll_number = roll_number,
             branch = branch
-        )
+            )
 
-        return redirect('student_detail',student_id = student.id)
-    return render(request,'students/add_student.html')
+            return redirect('student_detail',student_id = student.id)
+    else:
+        form = StudentForm()
+    return render(request,'students/add_student.html',{'form' :form})
 
 
 # Create your views here.

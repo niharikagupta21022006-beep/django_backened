@@ -8,20 +8,7 @@
 
     {% csrf_token %}
 
-    <label>Name:</label>
-    <input type="text" name="name">
-
-    <br><br>
-
-    <label>Roll Number:</label>
-    <input type="number" name="roll_number">
-
-    <br><br>
-
-    <label>Branch:</label>
-    <input type="text" name="branch">
-
-    <br><br>
+    {{form.as_p}}
 
     <button type="submit">Add Student</button>
 
